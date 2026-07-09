@@ -1,0 +1,360 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-space: #020817;
+  --color-space-light: #060f24;
+  --color-cyan: #06b6d4;
+  --color-violet: #8b5cf6;
+  --color-amber: #f59e0b;
+  --glow-cyan: 0 0 40px rgba(6, 182, 212, 0.5);
+  --glow-violet: 0 0 40px rgba(139, 92, 246, 0.5);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll on mobile */
+  max-width: 100vw;
+}
+
+body {
+  background-color: #020817;
+  color: #e2e8f0;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Improve text rendering on mobile */
+  text-rendering: optimizeLegibility;
+}
+
+/* Skip to content — screen reader accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #06b6d4;
+  color: #020817;
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+  font-size: 14px;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Focus ring — keyboard navigation */
+:focus-visible {
+  outline: 2px solid rgba(6, 182, 212, 0.8);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Remove default outline for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Minimum touch target size */
+button, a, [role="button"] {
+  touch-action: manipulation;
+  min-height: 44px;
+  min-width: 44px;
+}
+/* But don't force small decorative elements to be 44px */
+button.no-min, a.no-min {
+  min-height: unset;
+  min-width: unset;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #020817;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.4);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.7);
+}
+
+/* Glass morphism utilities */
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .glass-strong {
+    @apply bg-white/8 backdrop-blur-xl border border-white/15;
+  }
+  .glass-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  .glow-border-cyan {
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.15), inset 0 0 20px rgba(6, 182, 212, 0.05);
+  }
+  .glow-border-violet {
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15), inset 0 0 20px rgba(139, 92, 246, 0.05);
+  }
+  .text-gradient-cyan {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent;
+  }
+  .text-gradient-violet {
+    @apply bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+  .text-gradient-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #22d3ee 40%, #a78bfa 80%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-title {
+    /* Fluid typography: scales from 28px (mobile) to 56px (desktop) */
+    font-size: clamp(1.75rem, 5vw, 3.5rem);
+    @apply font-bold font-display leading-tight;
+  }
+  .btn-primary {
+    @apply relative px-8 py-4 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300;
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    box-shadow: 0 0 12px rgba(6,182,212,0.12);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(6,182,212,0.2), 0 0 30px rgba(139,92,246,0.12);
+  }
+  .btn-secondary {
+    @apply relative px-8 py-4 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(6,182,212,0.4);
+    box-shadow: 0 0 20px rgba(6,182,212,0.2);
+    transform: translateY(-2px);
+  }
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+}
+
+/* Star field */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--duration, 4s) ease-in-out infinite var(--delay, 0s);
+}
+
+/* Holographic scan line */
+@keyframes scanLine {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+.scan-line {
+  animation: scanLine 3s linear infinite;
+}
+
+/* Neon text flicker */
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 10px rgba(6,182,212,0.8), 0 0 20px rgba(6,182,212,0.5), 0 0 40px rgba(6,182,212,0.3);
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+/* Grid lines */
+.grid-lines {
+  background-image: 
+    linear-gradient(rgba(6,182,212,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6,182,212,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Perspective card tilt */
+.perspective-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* Gradient animation */
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Hologram scanline animation */
+@keyframes scanlineMove {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.hologram-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-panel::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scanline-bar {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 182, 212, 0),
+    rgba(6, 182, 212, 0.5) 50%,
+    rgba(6, 182, 212, 0)
+  );
+  animation: scanlineMove 6s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Tech / HUD corners */
+.hud-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: rgba(6, 182, 212, 0.6);
+  border-style: solid;
+  pointer-events: none;
+}
+.hud-corner-tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.hud-corner-tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.hud-corner-bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.hud-corner-br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+/* Neon Glows */
+.glow-text-cyan {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.6), 0 0 15px rgba(6, 182, 212, 0.3);
+}
+.glow-text-violet {
+  text-shadow: 0 0 8px rgba(139, 92, 246, 0.6), 0 0 15px rgba(139, 92, 246, 0.3);
+}
+.glow-text-amber {
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.6), 0 0 15px rgba(245, 158, 11, 0.3);
+}
+
+/* Tech grid overlay animation */
+@keyframes gridScroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 60px; }
+}
+.cyber-grid-animated {
+  background-image: 
+    linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: gridScroll 20s linear infinite;
+}
+
+/* Flicker animation */
+@keyframes hologramFlicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 0.99;
+    filter: hue-rotate(0deg) saturate(1);
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.4;
+    filter: hue-rotate(90deg) saturate(1.5);
+  }
+}
+.hologram-flicker {
+  animation: hologramFlicker 10s linear infinite;
+}
+
+/* ============================================
+   ACCESSIBILITY — Reduced Motion
+   Disable all animations for users who prefer it.
+   This is a WCAG 2.1 AA requirement.
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hologram-flicker,
+  .animate-gradient,
+  .cyber-grid-animated,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-float,
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .scanline-bar {
+    animation: none !important;
+  }
+}
+
+/* ============================================
+   PERFORMANCE — GPU compositing hints
+   ============================================ */
+.glass-card,
+.glass,
+.hologram-panel {
+  contain: layout style;
+  will-change: transform;
+}
+
+/* ============================================
+   MOBILE — responsive utilities
+   ============================================ */
+@media (max-width: 640px) {
+  .section-title {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+  }
+  /* Reduce excessive padding on mobile */
+  section.py-32 {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
